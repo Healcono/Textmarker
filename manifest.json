@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Text Marker",
+  "version": "1.0.0",
+  "description": "Highlight selected text on webpages in green or pink.",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_title": "Text Marker",
+    "default_popup": "popup.html"
+  }
+}

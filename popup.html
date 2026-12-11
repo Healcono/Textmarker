@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Text Marker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <h1>Text Marker</h1>
+    <p class="hint">Select text on the page, then choose a marker color.</p>
+    <div class="colors">
+      <button id="green" class="color green" type="button">Green</button>
+      <button id="pink" class="color pink" type="button">Pink</button>
+    </div>
+    <button id="clear" class="clear" type="button">Clear highlights on this page</button>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
