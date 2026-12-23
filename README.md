@@ -1,15 +1,19 @@
-# Text Marker
+# تکست‌مارکر
 
-A Chrome- and Edge-compatible Manifest V3 extension for highlighting selected webpage text in green or pink.
+افزونهٔ Manifest V3 برای Chrome و Edge که متن انتخاب‌شده در صفحه‌های وب را با رنگ سبز یا صورتی هایلایت می‌کند.
 
-## Install
+## نصب
+1. فایل zip را در یک **پوشهٔ دائمی** باز کنید.
+2. `chrome://extensions` را در Chrome یا `edge://extensions` را در Edge باز کنید.
+3. **Developer mode** را روشن کنید.
+4. **Load unpacked** را بزنید و همین پوشه را انتخاب کنید.
 
-1. Open `chrome://extensions` in Chrome or `edge://extensions` in Edge.
-2. Turn on **Developer mode**.
-3. Choose **Load unpacked** and select this `textmarker-extension` folder.
+## استفاده
+متنی را در صفحه انتخاب کنید، روی افزونه بزنید و **سبز** یا **صورتی** را انتخاب کنید. با **پاک کردن هایلایت‌های این صفحه** همهٔ هایلایت‌ها پاک می‌شوند.
 
-## Use
+هایلایت‌ها روی همین دستگاه ذخیره می‌شوند. وقتی بعداً به همان صفحه برگردید و روی افزونه بزنید، دوباره نشان داده می‌شوند. افزونه برای این کار به همهٔ سایت‌ها دسترسی دائمی نمی‌گیرد، به همین دلیل باید روی آیکونش بزنید. اگر متن صفحه عوض شده باشد، ممکن است بعضی هایلایت‌ها پیدا نشوند.
 
-Select text on a webpage, open the Text Marker extension, and choose **Green** or **Pink**. Use **Clear highlights on this page** to remove its highlights.
+## حریم خصوصی
+افزونه فقط وقتی روی یکی از دکمه‌ها می‌زنید به همان زبانه دسترسی موقت می‌گیرد. هایلایت‌ها (متن هایلایت‌شده و چند واژهٔ اطرافش) فقط در حافظهٔ همین مرورگر ذخیره می‌شوند و به جایی فرستاده نمی‌شوند.
 
-The extension needs access to the active tab when you use a control. Browser-internal pages and browser-generated error pages (for example, when a site cannot load) do not allow extensions to modify their contents; open a webpage that loads normally.
+صفحه‌های داخلی مرورگر و صفحه‌های خطا (مثلاً وقتی سایتی باز نمی‌شود) اجازهٔ تغییر به افزونه نمی‌دهند. یک صفحهٔ وب معمولی را امتحان کنید.

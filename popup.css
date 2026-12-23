@@ -7,7 +7,7 @@ body {
   margin: 0;
   color: #243126;
   background: #fffdf8;
-  font: 14px/1.45 system-ui, sans-serif;
+  font: 14px/1.7 Vazirmatn, 'Vazir', 'Segoe UI', Tahoma, system-ui, sans-serif;
 }
 
 main {
@@ -71,4 +71,10 @@ button:focus-visible {
 
 #status.error {
   color: #a32135;
+}
+
+.privacy {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #6b756c;
 }
