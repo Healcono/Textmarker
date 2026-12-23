@@ -11,7 +11,7 @@ async function runOnActiveTab(func, args) {
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     if (!tab || tab.id === undefined) {
-      throw new Error("No active tab is available.");
+      throw new Error("زبانهٔ فعالی پیدا نشد.");
     }
 
     const [injection] = await chrome.scripting.executeScript({
@@ -23,8 +23,8 @@ async function runOnActiveTab(func, args) {
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     status.textContent = /showing error page|Cannot access (?:contents of|a chrome:\/\/)/i.test(message)
-      ? "This page is a browser error or restricted page and can't be highlighted. Try a webpage that loads normally."
-      : message || "Could not access this page.";
+      ? "این صفحه، صفحهٔ خطا یا صفحهٔ داخلی مرورگر است و نمی‌شود آن را هایلایت کرد. یک صفحهٔ وب معمولی را امتحان کنید."
+      : message || "دسترسی به این صفحه ممکن نشد.";
     status.classList.add("error");
     return null;
   } finally {
@@ -107,20 +107,20 @@ function clearHighlights() {
 document.getElementById("green").addEventListener("click", async () => {
   const result = await runOnActiveTab(applyHighlight, ["green"]);
   if (result && !status.classList.contains("error")) {
-    status.textContent = result.count ? "Green highlight added." : "Select some text on the page first.";
+    status.textContent = result.count ? "هایلایت سبز اضافه شد." : "اول متنی را در صفحه انتخاب کنید.";
   }
 });
 
 document.getElementById("pink").addEventListener("click", async () => {
   const result = await runOnActiveTab(applyHighlight, ["pink"]);
   if (result && !status.classList.contains("error")) {
-    status.textContent = result.count ? "Pink highlight added." : "Select some text on the page first.";
+    status.textContent = result.count ? "هایلایت صورتی اضافه شد." : "اول متنی را در صفحه انتخاب کنید.";
   }
 });
 
 document.getElementById("clear").addEventListener("click", async () => {
   const result = await runOnActiveTab(clearHighlights);
   if (result && !status.classList.contains("error")) {
-    status.textContent = result.count ? "Highlights cleared." : "There are no highlights on this page.";
+    status.textContent = result.count ? "هایلایت‌ها پاک شدند." : "این صفحه هایلایتی ندارد.";
   }
 });

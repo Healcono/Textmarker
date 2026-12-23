@@ -1,11 +1,23 @@
 {
   "manifest_version": 3,
-  "name": "Text Marker",
-  "version": "1.0.0",
-  "description": "Highlight selected text on webpages in green or pink.",
-  "permissions": ["activeTab", "scripting"],
+  "name": "تکست‌مارکر",
+  "version": "1.1.0",
+  "description": "متن انتخاب‌شده در صفحه‌های وب را با رنگ سبز یا صورتی هایلایت کنید. چیزی به جایی فرستاده نمی‌شود.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
   "action": {
-    "default_title": "Text Marker",
-    "default_popup": "popup.html"
+    "default_title": "تکست‌مارکر",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
   }
 }
