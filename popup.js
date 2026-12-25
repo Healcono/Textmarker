@@ -4,7 +4,7 @@ const buttons = Array.from(document.querySelectorAll("button"));
 // Everything that touches the page runs in this one self-contained function,
 // because chrome.scripting injects a function without its surrounding scope.
 function markerOps(op, payload) {
-  const COLORS = { green: "#c9f3a5", pink: "#ffc0d5" };
+  const COLORS = { green: "#c9dcb4", pink: "#efcdce" };
   const SKIP = "script, style, noscript, textarea, input, select, [contenteditable]:not([contenteditable='false'])";
   const CONTEXT = 32;
 
@@ -33,7 +33,7 @@ function markerOps(op, payload) {
     nodes.reverse().forEach((node) => {
       const start = node === range.startContainer ? range.startOffset : 0;
       const end = node === range.endContainer ? range.endOffset : node.length;
-      if (start >= end) return;
+      if (start >= end || !node.data.slice(start, end).trim()) return; // blanks between blocks and table cells stay as they are
       const existing = node.parentElement.closest("[data-text-marker-extension]");
       if (existing) {
         existing.dataset.textMarkerExtension = color;
@@ -46,7 +46,7 @@ function markerOps(op, payload) {
       const marker = document.createElement("span");
       marker.dataset.textMarkerExtension = color;
       marker.style.setProperty("background-color", COLORS[color], "important");
-      marker.style.setProperty("color", "inherit", "important");
+      marker.style.setProperty("color", "#23281f", "important"); // readable on dark pages too
       marker.style.setProperty("border-radius", "2px");
       selectedText.parentNode.insertBefore(marker, selectedText);
       marker.appendChild(selectedText);
@@ -151,7 +151,7 @@ async function runOnActiveTab(op, payload, quiet) {
   } catch (error) {
     if (quiet) return null;
     const message = error instanceof Error ? error.message : String(error);
-    status.textContent = /showing error page|Cannot access (?:contents of|a chrome:\/\/)/i.test(message)
+    status.textContent = /showing error page|Cannot access (?:contents of|a \w+:\/\/)|cannot be scripted/i.test(message)
       ? "این صفحه، صفحهٔ خطا یا صفحهٔ داخلی مرورگر است و نمی‌شود آن را هایلایت کرد. یک صفحهٔ وب معمولی را امتحان کنید."
       : message || "دسترسی به این صفحه ممکن نشد.";
     status.classList.add("error");

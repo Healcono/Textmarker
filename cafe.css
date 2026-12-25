@@ -1,0 +1,22 @@
+/* Shared look of the Healcono café extensions: greys, vintage green, Vazirmatn. */
+@font-face { font-family: Vazirmatn; src: url(fonts/vazirmatn.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  color-scheme: light dark; accent-color: var(--accent);
+  --bg: #f3f3f0; --card: #ffffff; --bd: #d9dbd6; --tx: #30342f; --sub: #666b66;
+  --accent: #6f8271; --accent-tx: #4b5c4f; --pbg: #56675a; --ptx: #ffffff; --sbd: #b9c0b8; --tint: #e3e7e1;
+  --warn: #7d5a1e; --warn-bg: #f4ecdc; --bad: #974c40; --bad-bg: #f5e4e0; --good: #4b6a50; --good-bg: #e2ebe0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1f221f; --card: #2a2e2a; --bd: #3e443e; --tx: #ecefea; --sub: #a9b0a8;
+    --accent: #9db3a0; --accent-tx: #b9ccbb; --pbg: #a9bfac; --ptx: #1c211d; --sbd: #566057; --tint: #353b35;
+    --warn: #e2c07e; --warn-bg: #3a3222; --bad: #eba99d; --bad-bg: #412925; --good: #a9cbab; --good-bg: #2c3a2e;
+  }
+}
+button, input, select, textarea, code, kbd { font-family: Vazirmatn, Tahoma, sans-serif; }
+.cafe-head { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+.cafe-head img { width: 76px; height: 76px; flex: none; }
+.cafe-head h1, .cafe-head b { margin: 0; font-size: 19px; line-height: 1.5; font-weight: 700; display: block; color: var(--accent-tx); }
+.cafe-head .sub, .cafe-head .hint { margin: 0; font-size: 12.5px; line-height: 1.8; color: var(--sub); display: block; }
+/* a tall popup gets a vertical scrollbar; never a sideways one */
+html { overflow-x: hidden; }

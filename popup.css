@@ -3,25 +3,15 @@
 }
 
 body {
-  width: 280px;
+  width: 320px;
   margin: 0;
-  color: #243126;
-  background: #fffdf8;
-  font: 14px/1.7 Vazirmatn, 'Vazir', 'Segoe UI', Tahoma, system-ui, sans-serif;
+  color: var(--tx);
+  background: var(--bg);
+  font: 14px/1.7 Vazirmatn, Tahoma, sans-serif;
 }
 
 main {
   padding: 16px;
-}
-
-h1 {
-  margin: 0 0 4px;
-  font-size: 19px;
-}
-
-.hint {
-  margin: 0 0 14px;
-  color: #59635a;
 }
 
 .colors {
@@ -31,7 +21,7 @@ h1 {
 
 button {
   min-height: 38px;
-  border: 1px solid #c9d0c8;
+  border: 1px solid var(--sbd);
   border-radius: 8px;
   color: inherit;
   font: inherit;
@@ -40,41 +30,42 @@ button {
 }
 
 button:focus-visible {
-  outline: 3px solid #2867c7;
+  outline: 3px solid var(--accent-tx);
   outline-offset: 2px;
 }
 
 .color {
+  color: #30342f;
   flex: 1;
   font-weight: 650;
 }
 
 .green {
-  background: #c9f3a5;
+  background: #c9dcb4;
 }
 
 .pink {
-  background: #ffc0d5;
+  background: #efcdce;
 }
 
 .clear {
   width: 100%;
   margin-top: 10px;
-  background: #fff;
+  background: var(--card);
 }
 
 #status {
   min-height: 20px;
   margin: 10px 0 0;
-  color: #425346;
+  color: var(--sub);
 }
 
 #status.error {
-  color: #a32135;
+  color: var(--bad);
 }
 
 .privacy {
   margin: 8px 0 0;
   font-size: 12px;
-  color: #6b756c;
+  color: var(--sub);
 }
